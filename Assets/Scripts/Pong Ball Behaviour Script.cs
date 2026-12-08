@@ -12,7 +12,11 @@ public class PongBallBehaviourScript : MonoBehaviour
         -1
     };
 
-    public float MovementSpeed;
+    public float StartingSpeed;
+    public float SpeedIncrease;
+
+    private int FixedUpdateTicker;
+    public int FixedUpdateTickRate;
 
     void Awake()
     {
@@ -22,9 +26,14 @@ public class PongBallBehaviourScript : MonoBehaviour
         SetNewVelocity();
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        
+        FixedUpdateTicker += 1;
+
+        if (FixedUpdateTicker % FixedUpdateTickRate == 0)
+        {
+            PongBallBody.linearVelocity = PongBallVelocity;
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -33,12 +42,32 @@ public class PongBallBehaviourScript : MonoBehaviour
         {
             PongBallVelocity.y *= -1;
             PongBallBody.linearVelocity = PongBallVelocity;
-
+            Debug.Log(PongBallVelocity);
         }
         else if (collision.gameObject.tag == "Paddle")
         {
             PongBallVelocity.x *= -1;
+
+            if (PongBallVelocity.x > 0)
+            {
+                PongBallVelocity.x += SpeedIncrease;
+            }
+            else if (PongBallVelocity.x < 0)
+            {
+                PongBallVelocity.x -= SpeedIncrease;
+            }
+
+            if (PongBallVelocity.y > 0)
+            {
+                PongBallVelocity.y += SpeedIncrease;
+            }
+            else if (PongBallVelocity.y < 0)
+            {
+                PongBallVelocity.y -= SpeedIncrease;
+            }
+
             PongBallBody.linearVelocity = PongBallVelocity;
+            Debug.Log(PongBallVelocity);
         }       
     }
 
@@ -60,9 +89,11 @@ public class PongBallBehaviourScript : MonoBehaviour
 
     void SetNewVelocity()
     {
-        PongBallBody.linearVelocityX = MovementSpeed * Direction[Random.Range(0, 2)];
-        PongBallBody.linearVelocityY = MovementSpeed * Direction[Random.Range(0, 2)];
+
+        PongBallBody.linearVelocityX = StartingSpeed * Direction[Random.Range(0, 2)];
+        PongBallBody.linearVelocityY = StartingSpeed * Direction[Random.Range(0, 2)];
 
         PongBallVelocity = PongBallBody.linearVelocity;
+
     }
 }

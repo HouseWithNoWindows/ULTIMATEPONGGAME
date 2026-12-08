@@ -2,17 +2,19 @@ using UnityEngine;
 
 public class EnemyPaddleBehaviourScript : MonoBehaviour
 {
-    private GameObject PongBallObject;
+    private Rigidbody2D PongBallBody;
     private Rigidbody2D EnemyPaddleBody;
 
+    public float StartingSpeed;
     public float MovementSpeed;
+    public float SpeedIncrease;
 
     private int FixedUpdateTicker;
     public int FixedUpdateTickRate;
 
     void Awake()
     {
-        PongBallObject = GameObject.Find("Pong Ball");
+        PongBallBody = GameObject.Find("Pong Ball").GetComponent<Rigidbody2D>();
         EnemyPaddleBody = gameObject.GetComponent<Rigidbody2D>();
 
         FixedUpdateTicker = 0;
@@ -24,11 +26,11 @@ public class EnemyPaddleBehaviourScript : MonoBehaviour
 
         if (FixedUpdateTicker % FixedUpdateTickRate == 0)
         {
-            if (PongBallObject.transform.position.y > transform.position.y)
+            if (PongBallBody.transform.position.y > transform.position.y)
             {
                 EnemyPaddleBody.linearVelocityY = MovementSpeed;
             }
-            else if (PongBallObject.transform.position.y < transform.position.y)
+            else if (PongBallBody.transform.position.y < transform.position.y)
             {
                 EnemyPaddleBody.linearVelocityY = -MovementSpeed;
             }

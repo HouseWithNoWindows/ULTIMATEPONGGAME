@@ -5,6 +5,8 @@ public class ScoreKeeperScript : MonoBehaviour
 {
     private int PlayerScore = 0;
     private int EnemyScore = 0;
+    public int PlayerScoreToWin;
+    public int EnemyScoreToWin;
 
     private TextMeshProUGUI PlayerScoreText;
     private TextMeshProUGUI EnemyScoreText;
@@ -21,16 +23,18 @@ public class ScoreKeeperScript : MonoBehaviour
         EnemyScoreText.text = EnemyScore.ToString();
     }
 
-    void Update()
-    {
-        
-    }
-
     public void PlayerGoal()
     {
         PlayerScore += 1;
 
         PlayerScoreText.text = PlayerScore.ToString();
+
+        if (PlayerScore >= PlayerScoreToWin)
+        {
+            MenuAndButtonSystemScript MenuSystemScript = GameObject.Find("Screens").GetComponent<MenuAndButtonSystemScript>();
+            MenuSystemScript.WinScreen.SetActive(true);
+            MenuSystemScript.GameSpace.SetActive(false);
+        }
     }
 
     public void EnemyGoal()
@@ -38,5 +42,12 @@ public class ScoreKeeperScript : MonoBehaviour
         EnemyScore += 1;
 
         EnemyScoreText.text = EnemyScore.ToString();
+
+        if (EnemyScore >= EnemyScoreToWin)
+        {
+            MenuAndButtonSystemScript MenuSystemScript = GameObject.Find("Screens").GetComponent<MenuAndButtonSystemScript>();
+            MenuSystemScript.GameOverScreen.SetActive(true);
+            MenuSystemScript.GameSpace.SetActive(false);
+        }
     }
 }
