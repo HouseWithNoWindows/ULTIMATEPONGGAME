@@ -11,7 +11,7 @@ public class ScoreKeeperScript : MonoBehaviour
     private TextMeshProUGUI PlayerScoreText;
     private TextMeshProUGUI EnemyScoreText;
 
-    void Awake()
+    void OnEnable()
     {
         PlayerScoreText = GameObject.Find("Player Score").GetComponent<TextMeshProUGUI>();
         EnemyScoreText = GameObject.Find("Enemy Score").GetComponent<TextMeshProUGUI>();

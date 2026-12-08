@@ -12,11 +12,12 @@ public class EnemyPaddleBehaviourScript : MonoBehaviour
     private int FixedUpdateTicker;
     public int FixedUpdateTickRate;
 
-    void Awake()
+    void OnEnable()
     {
         PongBallBody = GameObject.Find("Pong Ball").GetComponent<Rigidbody2D>();
         EnemyPaddleBody = gameObject.GetComponent<Rigidbody2D>();
 
+        transform.localPosition = new Vector3(350, 0, -4500);
         FixedUpdateTicker = 0;
     }
 

@@ -18,7 +18,7 @@ public class PongBallBehaviourScript : MonoBehaviour
     private int FixedUpdateTicker;
     public int FixedUpdateTickRate;
 
-    void Awake()
+    void OnEnable()
     {
         PongBallBody = gameObject.GetComponent<Rigidbody2D>();
         ScoreKeeper = GameObject.Find("Scores").GetComponent<ScoreKeeperScript>();

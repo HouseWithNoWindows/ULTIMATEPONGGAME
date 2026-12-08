@@ -10,9 +10,9 @@ public class MenuAndButtonSystemScript : MonoBehaviour
 
     void Start()
     {
-        MainMenu.SetActive(false);
+        MainMenu.SetActive(true);
         SelectionMenu.SetActive(false);
-        GameSpace.SetActive(true);
+        GameSpace.SetActive(false);
         WinScreen.SetActive(false);
         GameOverScreen.SetActive(false);
     }
@@ -20,5 +20,17 @@ public class MenuAndButtonSystemScript : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void StartGame()
+    {
+        MainMenu.SetActive(false);
+        GameSpace.SetActive(true);
+    }
+
+    public void Restart()
+    {
+        GameSpace.SetActive(true);
+        GameOverScreen.SetActive(false);
     }
 }
