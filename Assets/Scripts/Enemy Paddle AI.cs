@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyPaddleBehaviourScript : MonoBehaviour
+public class EnemyPaddleAI : MonoBehaviour
 {
     private Rigidbody2D PongBallBody;
     private Rigidbody2D EnemyPaddleBody;

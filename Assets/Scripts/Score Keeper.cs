@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class ScoreKeeperScript : MonoBehaviour
+public class ScoreKeeper : MonoBehaviour
 {
     private int PlayerScore = 0;
     private int EnemyScore = 0;
@@ -11,10 +11,14 @@ public class ScoreKeeperScript : MonoBehaviour
     private TextMeshProUGUI PlayerScoreText;
     private TextMeshProUGUI EnemyScoreText;
 
+    private ButtonSystem ButtonSystemScript;
+
     void OnEnable()
     {
         PlayerScoreText = GameObject.Find("Player Score").GetComponent<TextMeshProUGUI>();
         EnemyScoreText = GameObject.Find("Enemy Score").GetComponent<TextMeshProUGUI>();
+
+        ButtonSystemScript = GameObject.Find("Screens").GetComponent<ButtonSystem>();
 
         PlayerScore = 0;
         EnemyScore = 0;
@@ -31,9 +35,8 @@ public class ScoreKeeperScript : MonoBehaviour
 
         if (PlayerScore >= PlayerScoreToWin)
         {
-            MenuAndButtonSystemScript MenuSystemScript = GameObject.Find("Screens").GetComponent<MenuAndButtonSystemScript>();
-            MenuSystemScript.WinScreen.SetActive(true);
-            MenuSystemScript.GameSpace.SetActive(false);
+            ButtonSystemScript.GameSpace.SetActive(false);
+            ButtonSystemScript.WinScreen.SetActive(true);
         }
     }
 
@@ -45,9 +48,8 @@ public class ScoreKeeperScript : MonoBehaviour
 
         if (EnemyScore >= EnemyScoreToWin)
         {
-            MenuAndButtonSystemScript MenuSystemScript = GameObject.Find("Screens").GetComponent<MenuAndButtonSystemScript>();
-            MenuSystemScript.GameOverScreen.SetActive(true);
-            MenuSystemScript.GameSpace.SetActive(false);
+            ButtonSystemScript.GameSpace.SetActive(false);
+            ButtonSystemScript.GameOverScreen.SetActive(true);
         }
     }
 }

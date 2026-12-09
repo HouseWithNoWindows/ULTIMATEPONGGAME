@@ -1,0 +1,94 @@
+using UnityEngine.UI;
+using UnityEngine;
+using TMPro;
+
+public class ButtonSystem : MonoBehaviour
+{
+    public GameObject MainMenu;
+    public GameObject SelectionMenu;
+    public GameObject GameSpace;
+    public GameObject WinScreen;
+    public GameObject GameOverScreen;
+
+    public EnemyActiveStateTracker EnemyActiveStateTrackerScript;
+
+    public TextMeshProUGUI ScoreNumberText;
+    private int Score = 0;
+
+    public TextMeshProUGUI EnemyDescriptionText;
+
+    void Start()
+    {
+        MainMenu.SetActive(true);
+        SelectionMenu.SetActive(false);
+        GameSpace.SetActive(false);
+        WinScreen.SetActive(false);
+        GameOverScreen.SetActive(false);
+    }
+
+    public void Play()
+    {
+        MainMenu.SetActive(false);
+        SelectionMenu.SetActive(true);
+    }
+
+    public void Return()
+    {
+        MainMenu.SetActive(true);
+        SelectionMenu.SetActive(false);
+    }
+
+    public void ToggleEnemy(string EnemyName)
+    {
+        EnemyStats EnemyStatsScript = GameObject.Find(EnemyName).GetComponent<EnemyStats>();
+        Image EnemySprite = GameObject.Find(EnemyName).GetComponent<Image>();
+
+        bool EnemyActiveState = EnemyActiveStateTrackerScript.EnemyActiveStateList[EnemyStatsScript.EnemyName];
+        EnemyActiveStateTrackerScript.EnemyActiveStateList[EnemyStatsScript.EnemyName] = !EnemyActiveState;
+
+        if (!EnemyActiveState == true)
+        {
+            EnemySprite.sprite = EnemyStatsScript.EnemyPortraitActive;
+            Score += EnemyStatsScript.EnemyScore;
+        }
+        else if (!EnemyActiveState == false)
+        {
+            EnemySprite.sprite = EnemyStatsScript.EnemyPortraitInactive;
+            Score -= EnemyStatsScript.EnemyScore;
+        }
+
+        ScoreNumberText.text = Score.ToString();
+    }
+
+    public void EnemyProtraitEnter(string EnemyName)
+    {
+        EnemyStats EnemyStatsScript = GameObject.Find(EnemyName).GetComponent<EnemyStats>();
+        EnemyDescriptionText.text = EnemyStatsScript.EnemyDescriptionText;
+    }
+
+    public void EnemyProtraitExit()
+    {
+        EnemyDescriptionText.text = "";
+    }
+
+    public void BeginPong()
+    {
+        SelectionMenu.SetActive(false);
+        GameSpace.SetActive(true);
+    }
+
+    public void Restart()
+    {
+        GameSpace.SetActive(true);
+        WinScreen.SetActive(false);
+        GameOverScreen.SetActive(false);
+    }
+
+    public void Quit()
+    {
+        SelectionMenu.SetActive(true);
+        WinScreen.SetActive(false);
+        GameOverScreen.SetActive(false);
+    }
+}
+

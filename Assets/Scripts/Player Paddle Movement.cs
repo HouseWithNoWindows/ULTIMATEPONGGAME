@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerPaddleMovementScript : MonoBehaviour
+public class PlayerPaddleMovement : MonoBehaviour
 {   
     private Rigidbody2D PlayerPaddleBody;
     private float InputDirection;

@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class PongBallBehaviourScript : MonoBehaviour
+public class PongBallBehaviour : MonoBehaviour
 {
     private Rigidbody2D PongBallBody;
     private Vector2 PongBallVelocity;
-    private ScoreKeeperScript ScoreKeeper;
+    private ScoreKeeper ScoreKeeperScript;
 
     private int [] Direction = new int[]
     {
@@ -21,7 +21,7 @@ public class PongBallBehaviourScript : MonoBehaviour
     void OnEnable()
     {
         PongBallBody = gameObject.GetComponent<Rigidbody2D>();
-        ScoreKeeper = GameObject.Find("Scores").GetComponent<ScoreKeeperScript>();
+        ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
 
         SetNewVelocity();
     }
@@ -42,7 +42,6 @@ public class PongBallBehaviourScript : MonoBehaviour
         {
             PongBallVelocity.y *= -1;
             PongBallBody.linearVelocity = PongBallVelocity;
-            Debug.Log(PongBallVelocity);
         }
         else if (collision.gameObject.tag == "Paddle")
         {
@@ -67,7 +66,6 @@ public class PongBallBehaviourScript : MonoBehaviour
             }
 
             PongBallBody.linearVelocity = PongBallVelocity;
-            Debug.Log(PongBallVelocity);
         }       
     }
 
@@ -75,11 +73,11 @@ public class PongBallBehaviourScript : MonoBehaviour
     {
         if (PongBallVelocity.x > 0)
         {
-            ScoreKeeper.PlayerGoal();
+            ScoreKeeperScript.PlayerGoal();
         }
         else if (PongBallVelocity.x < 0)
         {
-            ScoreKeeper.EnemyGoal();
+            ScoreKeeperScript.EnemyGoal();
         }
 
         gameObject.transform.position = Vector2.zero;
