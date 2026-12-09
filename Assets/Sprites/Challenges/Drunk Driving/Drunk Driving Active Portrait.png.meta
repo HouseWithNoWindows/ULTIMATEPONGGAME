@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 79d5d9c36e86a1f49926b9b5b0b0686b
+guid: 45d3242478f0d304693fc36e4dac4e1c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1645805463847639180
-    second: Scary McFace Protrait Inactive_0
+      213: 8288544368725573680
+    second: Drunk Driving Active Portrait_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Scary McFace Protrait Inactive_0
+      name: Scary McFace Inactive Portrait_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 477e6f586ace829e0800000000000000
-      internalID: -1645805463847639180
+      spriteID: 672b7d64fd55b84b0800000000000000
+      internalID: -5437157707665132938
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Scary McFace Protrait Inactive_0: -1645805463847639180
+      Scary McFace Inactive Portrait_0: -5437157707665132938
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

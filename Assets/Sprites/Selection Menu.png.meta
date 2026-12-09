@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Selection Menu_0
+      name: Scary McFace Inactive Portrait_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 200
-        height: 125
+        width: 30
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 958165af1a1ba94f0800000000000000
-      internalID: -821148672793896871
+      spriteID: 672b7d64fd55b84b0800000000000000
+      internalID: -5437157707665132938
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Selection Menu_0: -821148672793896871
+      Scary McFace Inactive Portrait_0: -5437157707665132938
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -48,25 +48,25 @@ public class ButtonSystem : MonoBehaviour
 
         if (!EnemyActiveState == true)
         {
-            EnemySprite.sprite = EnemyStatsScript.EnemyPortraitActive;
+            EnemySprite.sprite = EnemyStatsScript.EnemyActivePortrait;
             Score += EnemyStatsScript.EnemyScore;
         }
         else if (!EnemyActiveState == false)
         {
-            EnemySprite.sprite = EnemyStatsScript.EnemyPortraitInactive;
+            EnemySprite.sprite = EnemyStatsScript.EnemyInactivePortrait;
             Score -= EnemyStatsScript.EnemyScore;
         }
 
         ScoreNumberText.text = Score.ToString();
     }
 
-    public void EnemyProtraitEnter(string EnemyName)
+    public void EnemyPortraitEnter(string EnemyName)
     {
         EnemyStats EnemyStatsScript = GameObject.Find(EnemyName).GetComponent<EnemyStats>();
         EnemyDescriptionText.text = EnemyStatsScript.EnemyDescriptionText;
     }
 
-    public void EnemyProtraitExit()
+    public void EnemyPortraitExit()
     {
         EnemyDescriptionText.text = "";
     }

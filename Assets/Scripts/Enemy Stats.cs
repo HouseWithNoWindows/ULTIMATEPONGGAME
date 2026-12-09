@@ -5,8 +5,8 @@ public class EnemyStats : MonoBehaviour
     public string EnemyName;
     public int EnemyScore;
     
-    public Sprite EnemyPortraitInactive;
-    public Sprite EnemyPortraitActive;
+    public Sprite EnemyInactivePortrait;
+    public Sprite EnemyActivePortrait;
 
     public string EnemyDescriptionText;
 }
