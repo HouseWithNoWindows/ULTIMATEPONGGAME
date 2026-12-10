@@ -151,10 +151,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 564601358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 4}
-  m_SizeDelta: {x: 0, y: -8}
+  m_SizeDelta: {x: 136, y: 32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &54197847
 MonoBehaviour:
@@ -954,7 +954,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 84634355}
-  - {fileID: 1043239689}
   m_Father: {fileID: 1906234671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1303,7 +1302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreKeeperScript
   PlayerScoreToWin: 3
-  EnemyScoreToWin: 3
+  EnemyScoreToWin: 1
 --- !u!1 &386693883
 GameObject:
   m_ObjectHideFlags: 0
@@ -3723,7 +3722,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9acfc54ee1196a479610ac7c56e5cdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuAndButtonSystemScript
-  MainMenu: {fileID: 1207107865}
+  TitleScreen: {fileID: 1207107865}
   SelectionMenu: {fileID: 423798937}
   GameSpace: {fileID: 1075239288}
   WinScreen: {fileID: 1906234670}
@@ -3763,11 +3762,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1632462684}
-  m_Father: {fileID: 183124730}
+  m_Father: {fileID: 1906234671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 300, y: 0}
+  m_AnchoredPosition: {x: 150, y: -100}
   m_SizeDelta: {x: 148, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1043239690
@@ -3815,8 +3814,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1021383969}
-        m_TargetAssemblyTypeName: MenuAndButtonSystemScript, Assembly-CSharp
-        m_MethodName: Restart
+        m_TargetAssemblyTypeName: ButtonSystem, Assembly-CSharp
+        m_MethodName: Quit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4365,7 +4364,7 @@ GameObject:
   - component: {fileID: 1207107868}
   - component: {fileID: 1207107867}
   m_Layer: 0
-  m_Name: Main Menu
+  m_Name: Title Screen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6542,10 +6541,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1207107866}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 800, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1596768056
 MonoBehaviour:
@@ -6943,8 +6942,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1021383969}
-        m_TargetAssemblyTypeName: MenuAndButtonSystemScript, Assembly-CSharp
-        m_MethodName: Restart
+        m_TargetAssemblyTypeName: ButtonSystem, Assembly-CSharp
+        m_MethodName: Quit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8057,6 +8056,7 @@ RectTransform:
   - {fileID: 1588483343}
   - {fileID: 2047295844}
   - {fileID: 183124730}
+  - {fileID: 1043239689}
   m_Father: {fileID: 1021383968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
