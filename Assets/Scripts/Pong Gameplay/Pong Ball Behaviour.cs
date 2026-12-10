@@ -8,6 +8,9 @@ public class PongBallBehaviour : MonoBehaviour
     private ScoreKeeper ScoreKeeperScript;
     private AudioSource PongBallHitAudio;
 
+    private AudioSource PlayerGoalAudio;
+    private AudioSource EnemyGoalAudio;
+
     private int [] Direction = new int[]
     {
         1,
@@ -32,6 +35,9 @@ public class PongBallBehaviour : MonoBehaviour
         PongBallBody = gameObject.GetComponent<Rigidbody2D>();
         ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
         PongBallHitAudio = gameObject.GetComponent<AudioSource>();
+
+        PlayerGoalAudio = GameObject.Find("Player Goal Audio").GetComponent<AudioSource>();
+        EnemyGoalAudio = GameObject.Find("Enemy Goal Audio").GetComponent<AudioSource>();
 
         SetNewVelocity();
     }
@@ -95,15 +101,15 @@ public class PongBallBehaviour : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        collision.gameObject.GetComponent<AudioSource>().Play();
-
         if (PongBallVelocity.x > 0)
         {
-            ScoreKeeperScript.PlayerGoal();
+            ScoreKeeperScript.PlayerGoal(1);
+            PlayerGoalAudio.Play(0);
         }
         else if (PongBallVelocity.x < 0)
         {
-            ScoreKeeperScript.EnemyGoal();
+            ScoreKeeperScript.EnemyGoal(1);
+            EnemyGoalAudio.Play(0);
         }
 
         SetNewVelocity();

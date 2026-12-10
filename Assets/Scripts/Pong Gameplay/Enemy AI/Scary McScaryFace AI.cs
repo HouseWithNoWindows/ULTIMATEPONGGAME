@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class ScaryMcScaryFaceAI : MonoBehaviour
 {
-    private bool IsJumpScaring = false;
     private int JumpScareTicker = 0;
     public int MinimumTimeToJumpScare;
     public int MaximunTimeToJumpScare;
-    public float JumpScareLength;
+    public float JumpScareDuration;
     public float MaximunJumpScareShake;
+    private bool IsJumpScaring = false;
 
     private SpriteRenderer ScaryMcScaryFaceSprite;
     private Color ScaryMcScaryFaceSpriteColour = new Color(1, 1, 1, 0);
@@ -16,13 +16,14 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
 
     void OnEnable()
     {
+        JumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare);
+
         ScaryMcScaryFaceSprite = gameObject.GetComponent<SpriteRenderer>();
-        ScaryMcScaryFaceSpriteColour.a = 0;
         ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
 
-        JumpScareAudio = gameObject.GetComponent<AudioSource>();
+        IsJumpScaring = false;
 
-        JumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare);
+        JumpScareAudio = gameObject.GetComponent<AudioSource>();
     }
 
     void FixedUpdate()
@@ -36,24 +37,24 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
                 ScaryMcScaryFaceSpriteColour.a = 1;
                 ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
 
-                JumpScareAudio.Play(0);
-
                 IsJumpScaring = true;
+
+                JumpScareAudio.Play(0);
             }
         }
         else if (IsJumpScaring)
         {   
-            ScaryMcScaryFaceSpriteColour.a -= (Time.fixedDeltaTime/JumpScareLength);
+            ScaryMcScaryFaceSpriteColour.a -= (Time.fixedDeltaTime/JumpScareDuration);
             ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
 
             gameObject.transform.localPosition = new Vector3(Random.Range(-MaximunJumpScareShake, MaximunJumpScareShake) * ScaryMcScaryFaceSprite.color.a, gameObject.transform.localPosition.y, gameObject.transform.localPosition.z);
 
             if (ScaryMcScaryFaceSprite.color.a <= 0)
             {
+                JumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare);
+
                 ScaryMcScaryFaceSpriteColour.a = 0;
                 ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
-
-                JumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare);
 
                 IsJumpScaring = false;
             }

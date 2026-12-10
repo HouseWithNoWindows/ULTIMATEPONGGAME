@@ -34,9 +34,9 @@ public class ScoreKeeper : MonoBehaviour
         EnemyScoreText.text = EnemyScore.ToString();
     }
 
-    public void PlayerGoal()
+    public void PlayerGoal(int ScoreChangeValue)
     {
-        PlayerScore += 1;
+        PlayerScore += ScoreChangeValue;
 
         PlayerScoreText.text = PlayerScore.ToString();
 
@@ -56,9 +56,9 @@ public class ScoreKeeper : MonoBehaviour
         }
     }
 
-    public void EnemyGoal()
+    public void EnemyGoal(int ScoreChangeValue)
     {   
-        EnemyScore += 1;
+        EnemyScore += ScoreChangeValue;
 
         EnemyScoreText.text = EnemyScore.ToString();
 

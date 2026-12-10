@@ -10,7 +10,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
     public GameObject WindGods;
     public GameObject TheMortalSnail;
     public GameObject RetroCrow;
-    public GameObject TheSniper;
+    public GameObject Sniper;
     public GameObject Cockroaches;
     public GameObject LegallyDistinctPuppet;
     public PongBallBehaviour PongBall;
@@ -23,7 +23,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
         //WindGods.SetActive(EnemyActiveStateList["Wind Gods"]);
         //TheMortalSnail.SetActive(EnemyActiveStateList["The Mortal Snail"]);
         //RetroCrow.SetActive(EnemyActiveStateList["RetroCrow"]);
-        //TheSniper.SetActive(EnemyActiveStateList["The Sniper"]);
+        Sniper.SetActive(EnemyActiveStateList["Sniper"]);
         //Cockroaches.SetActive(EnemyActiveStateList["Cockroaches"]);
         //LegallyDistinctPuppet.SetActive(EnemyActiveStateList["Legally Distinct Puppet"]);
 
@@ -36,7 +36,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
 
     public void CheckNeedForCursor()
     {
-        if (EnemyActiveStateList["The Mortal Snail"] || EnemyActiveStateList["The Sniper"] || EnemyActiveStateList["Cockroaches"] || EnemyActiveStateList["Legally Distinct Puppet"])
+        if (EnemyActiveStateList["The Mortal Snail"] || EnemyActiveStateList["Sniper"] || EnemyActiveStateList["Cockroaches"] || EnemyActiveStateList["Legally Distinct Puppet"])
         {
             CustomCursor.ShowCursor();
         }

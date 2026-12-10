@@ -31,8 +31,9 @@ public class EnemyPaddleAI : MonoBehaviour
             MovementSpeed = PongHatesYouMovingSpeed;
         }
 
-        transform.localPosition = new Vector3(350, 0, -4500);
         FixedUpdateTicker = 0;
+
+        transform.localPosition = new Vector3(350, 0, -4500);
     }
 
     void FixedUpdate()
