@@ -4,7 +4,7 @@ using TMPro;
 
 public class ButtonSystem : MonoBehaviour
 {
-    public GameObject MainMenu;
+    public GameObject TitleScreen;
     public GameObject SelectionMenu;
     public GameObject GameSpace;
     public GameObject WinScreen;
@@ -19,7 +19,7 @@ public class ButtonSystem : MonoBehaviour
 
     void Start()
     {
-        MainMenu.SetActive(true);
+        TitleScreen.SetActive(true);
         SelectionMenu.SetActive(false);
         GameSpace.SetActive(false);
         WinScreen.SetActive(false);
@@ -28,13 +28,13 @@ public class ButtonSystem : MonoBehaviour
 
     public void Play()
     {
-        MainMenu.SetActive(false);
+        TitleScreen.SetActive(false);
         SelectionMenu.SetActive(true);
     }
 
     public void Return()
     {
-        MainMenu.SetActive(true);
+        TitleScreen.SetActive(true);
         SelectionMenu.SetActive(false);
     }
 
