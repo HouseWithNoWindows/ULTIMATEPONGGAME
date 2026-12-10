@@ -1302,7 +1302,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreKeeperScript
   PlayerScoreToWin: 3
-  EnemyScoreToWin: 3
+  EnemyScoreToWin: 1
 --- !u!1 &386693883
 GameObject:
   m_ObjectHideFlags: 0
