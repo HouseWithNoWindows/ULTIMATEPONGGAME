@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System;
 
 public class ScoreKeeper : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class ScoreKeeper : MonoBehaviour
     private int EnemyScore = 0;
     public int PlayerScoreToWin;
     public int EnemyScoreToWin;
+
+    [NonSerialized] public bool IsDoubleOrNothingActive = false;
+    [NonSerialized] public bool IsOneHitWonderActive = false;
 
     private TextMeshProUGUI PlayerScoreText;
     private TextMeshProUGUI EnemyScoreText;
@@ -33,10 +37,19 @@ public class ScoreKeeper : MonoBehaviour
 
         PlayerScoreText.text = PlayerScore.ToString();
 
-        if (PlayerScore >= PlayerScoreToWin)
+        if (!IsDoubleOrNothingActive)
         {
-            ButtonSystemScript.GameSpace.SetActive(false);
-            ButtonSystemScript.WinScreen.SetActive(true);
+            if (PlayerScore >= PlayerScoreToWin)
+            {
+                Win();
+            }
+        }
+        else if (IsDoubleOrNothingActive)
+        {
+            if (PlayerScore >= PlayerScoreToWin * 2)
+            {
+                Win();
+            }
         }
     }
 
@@ -46,10 +59,35 @@ public class ScoreKeeper : MonoBehaviour
 
         EnemyScoreText.text = EnemyScore.ToString();
 
-        if (EnemyScore >= EnemyScoreToWin)
+        if (!IsOneHitWonderActive)
         {
-            ButtonSystemScript.GameSpace.SetActive(false);
-            ButtonSystemScript.GameOverScreen.SetActive(true);
+            if (EnemyScore >= EnemyScoreToWin)
+            {
+                Lose();
+            }
         }
+        else if (IsOneHitWonderActive)
+        {
+            if (EnemyScore >= 1)
+            {
+                Lose();
+            }
+        }
+    }
+
+    private void Win()
+    {
+        ButtonSystemScript.GameSpace.SetActive(false);
+        ButtonSystemScript.WinScreen.SetActive(true);
+
+        CustomCursor.ShowCursor();
+    }
+
+    private void Lose()
+    {
+        ButtonSystemScript.GameSpace.SetActive(false);
+        ButtonSystemScript.GameOverScreen.SetActive(true);
+
+        CustomCursor.ShowCursor();
     }
 }

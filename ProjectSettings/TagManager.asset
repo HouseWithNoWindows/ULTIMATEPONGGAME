@@ -13,12 +13,12 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player Paddle
+  - Enemy Paddle
+  - Pong Ball
+  - Wall
+  - Goal
+  - Enemy
   - 
   - 
   - 

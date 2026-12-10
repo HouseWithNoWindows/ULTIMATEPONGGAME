@@ -5,17 +5,31 @@ public class EnemyPaddleAI : MonoBehaviour
     private Rigidbody2D PongBallBody;
     private Rigidbody2D EnemyPaddleBody;
 
-    public float StartingSpeed;
-    public float MovementSpeed;
-    public float SpeedIncrease;
+    private float MovementSpeed;
+    public float NormalMovingSpeed;
+    public float PongHatesYouMovingSpeed;
 
     private int FixedUpdateTicker;
-    public int FixedUpdateTickRate;
+    private int FixedUpdateTickRate;
+    public int NormalFixedUpdateTickRate;
+    public int PongHatesYouFixedUpdateTickeRate;
 
     void OnEnable()
     {
         PongBallBody = GameObject.Find("Pong Ball").GetComponent<Rigidbody2D>();
         EnemyPaddleBody = gameObject.GetComponent<Rigidbody2D>();
+
+        PongBallBehaviour PongBallBehaviourScript = PongBallBody.gameObject.GetComponent<PongBallBehaviour>();
+        if (!PongBallBehaviourScript.IsPongHatesYouActive)
+        {
+            FixedUpdateTickRate = NormalFixedUpdateTickRate;
+            MovementSpeed = NormalMovingSpeed;
+        }
+        else if (PongBallBehaviourScript.IsPongHatesYouActive)
+        {
+            FixedUpdateTickRate = PongHatesYouFixedUpdateTickeRate;
+            MovementSpeed = PongHatesYouMovingSpeed;
+        }
 
         transform.localPosition = new Vector3(350, 0, -4500);
         FixedUpdateTicker = 0;

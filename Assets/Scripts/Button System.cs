@@ -71,10 +71,14 @@ public class ButtonSystem : MonoBehaviour
         EnemyDescriptionText.text = "";
     }
 
-    public void BeginPong()
+    public void Begin()
     {
+        EnemyActiveStateTrackerScript.ActivateEnemies();
+
         SelectionMenu.SetActive(false);
         GameSpace.SetActive(true);
+
+        EnemyActiveStateTrackerScript.CheckNeedForCursor();
     }
 
     public void Restart()
@@ -82,6 +86,8 @@ public class ButtonSystem : MonoBehaviour
         GameSpace.SetActive(true);
         WinScreen.SetActive(false);
         GameOverScreen.SetActive(false);
+
+        EnemyActiveStateTrackerScript.CheckNeedForCursor();
     }
 
     public void Quit()
@@ -89,6 +95,8 @@ public class ButtonSystem : MonoBehaviour
         SelectionMenu.SetActive(true);
         WinScreen.SetActive(false);
         GameOverScreen.SetActive(false);
+
+        CustomCursor.ShowCursor();
     }
 }
 

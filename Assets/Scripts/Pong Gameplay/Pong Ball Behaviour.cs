@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using UnityEngine;
 
 public class PongBallBehaviour : MonoBehaviour
@@ -15,7 +17,14 @@ public class PongBallBehaviour : MonoBehaviour
     public float StartingSpeed;
     public float SpeedIncrease;
 
-    private int FixedUpdateTicker;
+    [NonSerialized] public bool IsPongHatesYouActive = false;
+    [NonSerialized] public bool IsDrunkDrivingActive = false;
+
+    public int DrunkDrivingMinimumTimeToChangeDirection;
+    public int DrunkDrivingMaximumTimeToChangeDirection;
+    private int DrunkDrivingChangeDirectionTicker = 0;
+
+    private int FixedUpdateTicker = 0;
     public int FixedUpdateTickRate;
 
     void OnEnable()
@@ -33,6 +42,18 @@ public class PongBallBehaviour : MonoBehaviour
         if (FixedUpdateTicker % FixedUpdateTickRate == 0)
         {
             PongBallBody.linearVelocity = PongBallVelocity;
+        }
+
+        if (IsDrunkDrivingActive)
+        {
+            DrunkDrivingChangeDirectionTicker -= 1;
+
+            if (DrunkDrivingChangeDirectionTicker <= 0)
+            {
+                PongBallVelocity.y *= -1;
+                PongBallBody.linearVelocity = PongBallVelocity;
+                DrunkDrivingChangeDirectionTicker = UnityEngine.Random.Range(DrunkDrivingMinimumTimeToChangeDirection, DrunkDrivingMaximumTimeToChangeDirection);
+            }
         }
     }
 
@@ -87,11 +108,19 @@ public class PongBallBehaviour : MonoBehaviour
 
     void SetNewVelocity()
     {
-
-        PongBallBody.linearVelocityX = StartingSpeed * Direction[Random.Range(0, 2)];
-        PongBallBody.linearVelocityY = StartingSpeed * Direction[Random.Range(0, 2)];
+        PongBallBody.linearVelocityY = StartingSpeed * Direction[UnityEngine.Random.Range(0, 2)];
+        if (IsPongHatesYouActive)
+        {
+            PongBallBody.linearVelocityX = -1 * StartingSpeed;
+            PongBallBody.linearVelocity *= 2;
+        }
+        else if (!IsPongHatesYouActive)
+        {
+            PongBallBody.linearVelocityX = StartingSpeed * Direction[UnityEngine.Random.Range(0, 2)];
+        }
 
         PongBallVelocity = PongBallBody.linearVelocity;
 
+        DrunkDrivingChangeDirectionTicker = UnityEngine.Random.Range(DrunkDrivingMinimumTimeToChangeDirection, DrunkDrivingMaximumTimeToChangeDirection);
     }
 }
