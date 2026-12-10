@@ -19,6 +19,7 @@ public class ScoreKeeper : MonoBehaviour
     private int HighScoreNumber;
 
     private ButtonSystem ButtonSystemScript;
+    private RetroCrowAI RetroCrowAIScript;
 
     void OnEnable()
     {
@@ -26,6 +27,7 @@ public class ScoreKeeper : MonoBehaviour
         EnemyScoreText = GameObject.Find("Enemy Score").GetComponent<TextMeshProUGUI>();
 
         ButtonSystemScript = GameObject.Find("Screens").GetComponent<ButtonSystem>();
+        RetroCrowAIScript = GameObject.Find("RetroCrow").GetComponent<RetroCrowAI>();
 
         PlayerScore = 0;
         EnemyScore = 0;
@@ -45,6 +47,7 @@ public class ScoreKeeper : MonoBehaviour
             if (PlayerScore >= PlayerScoreToWin)
             {
                 Win();
+                return;
             }
         }
         else if (IsDoubleOrNothingActive)
@@ -52,8 +55,11 @@ public class ScoreKeeper : MonoBehaviour
             if (PlayerScore >= PlayerScoreToWin * 2)
             {
                 Win();
+                return;
             }
         }
+
+        RetroCrowAIScript.GoodExpressionChange();
     }
 
     public void EnemyGoal(int ScoreChangeValue)
@@ -67,6 +73,7 @@ public class ScoreKeeper : MonoBehaviour
             if (EnemyScore >= EnemyScoreToWin)
             {
                 Lose();
+                return;
             }
         }
         else if (IsOneHitWonderActive)
@@ -74,8 +81,11 @@ public class ScoreKeeper : MonoBehaviour
             if (EnemyScore >= 1)
             {
                 Lose();
+                return;
             }
         }
+
+        RetroCrowAIScript.BadExpressionChange();
     }
 
     private void Win()
