@@ -1,6 +1,6 @@
+using System;
 using UnityEngine;
 using TMPro;
-using System;
 
 public class ScoreKeeper : MonoBehaviour
 {
@@ -14,6 +14,9 @@ public class ScoreKeeper : MonoBehaviour
 
     private TextMeshProUGUI PlayerScoreText;
     private TextMeshProUGUI EnemyScoreText;
+
+    public TextMeshProUGUI HighScoreNumberText;
+    private int HighScoreNumber;
 
     private ButtonSystem ButtonSystemScript;
 
@@ -81,6 +84,12 @@ public class ScoreKeeper : MonoBehaviour
         ButtonSystemScript.WinScreen.SetActive(true);
 
         CustomCursor.ShowCursor();
+
+        if (ButtonSystemScript.Score > HighScoreNumber)
+        {
+            HighScoreNumber = ButtonSystemScript.Score;
+            HighScoreNumberText.text = HighScoreNumber.ToString();
+        }
     }
 
     private void Lose()

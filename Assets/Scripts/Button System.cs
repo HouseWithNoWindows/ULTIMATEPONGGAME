@@ -1,5 +1,6 @@
-using UnityEngine.UI;
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class ButtonSystem : MonoBehaviour
@@ -13,7 +14,7 @@ public class ButtonSystem : MonoBehaviour
     public EnemyActiveStateTracker EnemyActiveStateTrackerScript;
 
     public TextMeshProUGUI ScoreNumberText;
-    private int Score = 0;
+    [NonSerialized] public int Score = 0;
 
     public TextMeshProUGUI EnemyDescriptionText;
 
