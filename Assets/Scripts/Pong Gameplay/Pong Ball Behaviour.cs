@@ -7,6 +7,7 @@ public class PongBallBehaviour : MonoBehaviour
     private Rigidbody2D PongBallBody;
     private Vector2 PongBallVelocity;
     private ScoreKeeper ScoreKeeperScript;
+    private AudioSource PongBallHitAudio;
 
     private int [] Direction = new int[]
     {
@@ -31,6 +32,7 @@ public class PongBallBehaviour : MonoBehaviour
     {
         PongBallBody = gameObject.GetComponent<Rigidbody2D>();
         ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
+        PongBallHitAudio = gameObject.GetComponent<AudioSource>();
 
         SetNewVelocity();
     }
@@ -59,6 +61,8 @@ public class PongBallBehaviour : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        PongBallHitAudio.Play(0);
+
         if (collision.gameObject.tag == "Wall")
         {
             PongBallVelocity.y *= -1;
@@ -92,6 +96,8 @@ public class PongBallBehaviour : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        collision.gameObject.GetComponent<AudioSource>().Play();
+        
         if (PongBallVelocity.x > 0)
         {
             ScoreKeeperScript.PlayerGoal();
@@ -101,13 +107,13 @@ public class PongBallBehaviour : MonoBehaviour
             ScoreKeeperScript.EnemyGoal();
         }
 
-        gameObject.transform.position = Vector2.zero;
-
         SetNewVelocity();
     }
 
     void SetNewVelocity()
     {
+        gameObject.transform.position = Vector2.zero;
+
         PongBallBody.linearVelocityY = StartingSpeed * Direction[UnityEngine.Random.Range(0, 2)];
         if (IsPongHatesYouActive)
         {

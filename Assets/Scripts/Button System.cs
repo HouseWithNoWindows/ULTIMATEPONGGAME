@@ -17,6 +17,10 @@ public class ButtonSystem : MonoBehaviour
 
     public TextMeshProUGUI EnemyDescriptionText;
 
+    public AudioSource ButtonEnterAudio;
+    public AudioSource ButtonExitAudio;
+    public AudioSource ButtonClickAudio;
+
     void Start()
     {
         TitleScreen.SetActive(true);
@@ -24,6 +28,21 @@ public class ButtonSystem : MonoBehaviour
         GameSpace.SetActive(false);
         WinScreen.SetActive(false);
         GameOverScreen.SetActive(false);
+    }
+
+    public void ButtonEnter()
+    {
+        ButtonEnterAudio.Play();
+    }
+
+    public void ButtonExit()
+    {
+        ButtonExitAudio.Play();
+    }
+
+    public void ButtonClick()
+    {
+        ButtonClickAudio.Play();
     }
 
     public void Play()

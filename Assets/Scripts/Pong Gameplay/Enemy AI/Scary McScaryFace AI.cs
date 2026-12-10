@@ -12,11 +12,15 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
     private SpriteRenderer ScaryMcScaryFaceSprite;
     private Color ScaryMcScaryFaceSpriteColour = new Color(1, 1, 1, 0);
 
+    private AudioSource JumpScareAudio;
+
     void OnEnable()
     {
         ScaryMcScaryFaceSprite = gameObject.GetComponent<SpriteRenderer>();
         ScaryMcScaryFaceSpriteColour.a = 0;
         ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
+
+        JumpScareAudio = gameObject.GetComponent<AudioSource>();
 
         JumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare);
     }
@@ -31,6 +35,8 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
             {
                 ScaryMcScaryFaceSpriteColour.a = 1;
                 ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
+
+                JumpScareAudio.Play(0);
 
                 IsJumpScaring = true;
             }
