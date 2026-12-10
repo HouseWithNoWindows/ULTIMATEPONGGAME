@@ -1,5 +1,4 @@
 using System;
-using System.IO;
 using UnityEngine;
 
 public class PongBallBehaviour : MonoBehaviour
@@ -97,7 +96,7 @@ public class PongBallBehaviour : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
         collision.gameObject.GetComponent<AudioSource>().Play();
-        
+
         if (PongBallVelocity.x > 0)
         {
             ScoreKeeperScript.PlayerGoal();
