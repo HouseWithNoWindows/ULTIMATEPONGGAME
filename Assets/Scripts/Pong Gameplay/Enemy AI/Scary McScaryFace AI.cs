@@ -19,6 +19,7 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
         TimeToJumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare + 1);
 
         ScaryMcScaryFaceSprite = gameObject.GetComponent<SpriteRenderer>();
+        ScaryMcScaryFaceSpriteColour = new Color(1, 1, 1, 0);
         ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
 
         IsJumpScaring = false;

@@ -33,17 +33,17 @@ public class ButtonSystem : MonoBehaviour
 
     public void ButtonEnter()
     {
-        ButtonEnterAudio.Play();
+        ButtonEnterAudio.Play(0);
     }
 
     public void ButtonExit()
     {
-        ButtonExitAudio.Play();
+        ButtonExitAudio.Play(0);
     }
 
     public void ButtonClick()
     {
-        ButtonClickAudio.Play();
+        ButtonClickAudio.Play(0);
     }
 
     public void Play()
