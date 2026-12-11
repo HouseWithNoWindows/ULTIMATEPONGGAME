@@ -4,12 +4,16 @@ using UnityEngine.InputSystem;
 public class PlayerPaddleMovement : MonoBehaviour
 {   
     private Rigidbody2D PlayerPaddleBody;
+    private ButtonSystem ButtonSystemScript;
+
     private float InputDirection;
     public float MovementSpeed;
 
     void OnEnable()
     {
         PlayerPaddleBody = gameObject.GetComponent<Rigidbody2D>();
+        ButtonSystemScript = GameObject.Find("Screens").GetComponent<ButtonSystem>();
+
         InputDirection = 0;
 
         transform.localPosition = new Vector3(-350, 0, -4500);
@@ -23,5 +27,13 @@ public class PlayerPaddleMovement : MonoBehaviour
     void OnMove(InputValue inputvalue)
     {
         InputDirection = inputvalue.Get<Vector2>().y;
+    }
+
+    void OnExit()
+    {
+        ButtonSystemScript.SelectionMenu.SetActive(true);
+        ButtonSystemScript.GameSpace.SetActive(false);
+        
+        CustomCursor.ShowCursor();
     }
 }

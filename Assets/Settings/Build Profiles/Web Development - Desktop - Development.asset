@@ -339,6 +339,7 @@ MonoBehaviour:
     - line: '|     BACKGROUND: black'
     - line: '|     OPTIMIZE_FOR_PIXEL_ART: true'
     - line: '|     PRIMARY_DATA_FILES: '
+    - line: '|     PRODUCT_DESCRIPTION: '
     - line: '|     SCALE_TO_FIT: '
     - line: '|     SECONDARY_DATA_FILES: '
     - line: '|   mobileMTRendering:'

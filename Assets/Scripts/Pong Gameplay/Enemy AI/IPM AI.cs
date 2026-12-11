@@ -44,6 +44,10 @@ public class IPMAI : MonoBehaviour
         IPMExplosion.SetActive(false);
         IPMLaunchWarning.SetActive(false);
 
+        //IPMExplosion.transform.position = new Vector2(700, 200);
+        IPMPosition = new Vector2(700, 200);
+        transform.localPosition = IPMPosition;
+
         ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
 
         TimeToLaunch = Random.Range(MinimumTimeToLaunch, MaximunTimeToLaunch + 1);
