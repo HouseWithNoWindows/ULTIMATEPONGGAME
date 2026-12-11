@@ -14,7 +14,7 @@ public class ButtonSystem : MonoBehaviour
     public EnemyActiveStateTracker EnemyActiveStateTrackerScript;
 
     public TextMeshProUGUI ScoreNumberText;
-    [NonSerialized] public int Score = 0;
+    [NonSerialized] public int ScoreNumber = 0;
 
     public TextMeshProUGUI EnemyDescriptionText;
 
@@ -69,15 +69,15 @@ public class ButtonSystem : MonoBehaviour
         if (!EnemyActiveState == true)
         {
             EnemySprite.sprite = EnemyStatsScript.EnemyActivePortrait;
-            Score += EnemyStatsScript.EnemyScore;
+            ScoreNumber += EnemyStatsScript.EnemyScore;
         }
         else if (!EnemyActiveState == false)
         {
             EnemySprite.sprite = EnemyStatsScript.EnemyInactivePortrait;
-            Score -= EnemyStatsScript.EnemyScore;
+            ScoreNumber -= EnemyStatsScript.EnemyScore;
         }
 
-        ScoreNumberText.text = Score.ToString();
+        ScoreNumberText.text = ScoreNumber.ToString();
     }
 
     public void EnemyPortraitEnter(string EnemyName)

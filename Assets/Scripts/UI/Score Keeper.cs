@@ -12,11 +12,13 @@ public class ScoreKeeper : MonoBehaviour
     [NonSerialized] public bool IsDoubleOrNothingActive = false;
     [NonSerialized] public bool IsOneHitWonderActive = false;
 
+    [NonSerialized] public bool IsANewHighScore = false;
+
     private TextMeshProUGUI PlayerScoreText;
     private TextMeshProUGUI EnemyScoreText;
 
     public TextMeshProUGUI HighScoreNumberText;
-    private int HighScoreNumber;
+    [NonSerialized] public int StoredScoreNumber;
 
     private ButtonSystem ButtonSystemScript;
     private RetroCrowAI RetroCrowAIScript;
@@ -27,7 +29,12 @@ public class ScoreKeeper : MonoBehaviour
         EnemyScoreText = GameObject.Find("Enemy Score").GetComponent<TextMeshProUGUI>();
 
         ButtonSystemScript = GameObject.Find("Screens").GetComponent<ButtonSystem>();
-        RetroCrowAIScript = GameObject.Find("RetroCrow").GetComponent<RetroCrowAI>();
+        if (GameObject.Find("RetroCrow") != null)
+        {
+            RetroCrowAIScript = GameObject.Find("RetroCrow").GetComponent<RetroCrowAI>();
+        }
+
+        IsANewHighScore = false;
 
         PlayerScore = 0;
         EnemyScore = 0;
@@ -95,10 +102,11 @@ public class ScoreKeeper : MonoBehaviour
 
         CustomCursor.ShowCursor();
 
-        if (ButtonSystemScript.Score > HighScoreNumber)
+        if (ButtonSystemScript.ScoreNumber > StoredScoreNumber)
         {
-            HighScoreNumber = ButtonSystemScript.Score;
-            HighScoreNumberText.text = HighScoreNumber.ToString();
+            StoredScoreNumber = ButtonSystemScript.ScoreNumber;
+            HighScoreNumberText.text = StoredScoreNumber.ToString();
+            IsANewHighScore = true;
         }
     }
 
