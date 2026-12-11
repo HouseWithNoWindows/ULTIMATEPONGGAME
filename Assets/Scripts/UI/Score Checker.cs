@@ -65,25 +65,7 @@ public class ScoreChecker : MonoBehaviour
             IsWaiting = false;
             IsScoring = true;
         }
-        else if (GeneralTicker == HighScoreWaitDuration && HasANewHighScore)
-        {
-            NewHighScoreNumberText.enabled = true;
-
-            NewHighScoreMusicAudio.Play(0);
-
-            GeneralTicker = 0;
-            HasANewHighScore = false;
-            IsActivatingButtons = true;
-        }
-        else if (GeneralTicker == ButtonActivationDuration && IsActivatingButtons)
-        {
-            RestartButton.SetActive(true);
-            QuitButton.SetActive(true);       
-
-            IsActivatingButtons = false;     
-        }
-
-        if (IsScoring)
+        else if (IsScoring)
         {
             CurrentScoreNumber += CurrentScoreNumberIncreaseSpeed;
             
@@ -108,6 +90,23 @@ public class ScoreChecker : MonoBehaviour
             }
 
             CurrentScoreNumberText.text = "Score: " + CurrentScoreNumber;
+        }
+        else if (GeneralTicker == HighScoreWaitDuration && HasANewHighScore)
+        {
+            NewHighScoreNumberText.enabled = true;
+
+            NewHighScoreMusicAudio.Play(0);
+
+            GeneralTicker = 0;
+            HasANewHighScore = false;
+            IsActivatingButtons = true;
+        }
+        else if (GeneralTicker == ButtonActivationDuration && IsActivatingButtons)
+        {
+            RestartButton.SetActive(true);
+            QuitButton.SetActive(true);       
+
+            IsActivatingButtons = false;     
         }
     }
 }

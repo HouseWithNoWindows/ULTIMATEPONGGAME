@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class ScaryMcScaryFaceAI : MonoBehaviour
 {
-    private int JumpScareTicker = 0;
     public int MinimumTimeToJumpScare;
     public int MaximunTimeToJumpScare;
+    private int TimeToJumpScareTicker = 0;
     public float JumpScareDuration;
     public float MaximunJumpScareShake;
     private bool IsJumpScaring = false;
@@ -16,7 +16,7 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
 
     void OnEnable()
     {
-        JumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare);
+        TimeToJumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare + 1);
 
         ScaryMcScaryFaceSprite = gameObject.GetComponent<SpriteRenderer>();
         ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
@@ -28,11 +28,11 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
 
     void FixedUpdate()
     {
-        JumpScareTicker -= 1;
+        TimeToJumpScareTicker -= 1;
 
         if (!IsJumpScaring)
         {
-            if (JumpScareTicker <= 0)
+            if (TimeToJumpScareTicker <= 0)
             {
                 ScaryMcScaryFaceSpriteColour.a = 1;
                 ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;
@@ -51,7 +51,7 @@ public class ScaryMcScaryFaceAI : MonoBehaviour
 
             if (ScaryMcScaryFaceSprite.color.a <= 0)
             {
-                JumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare);
+                TimeToJumpScareTicker = Random.Range(MinimumTimeToJumpScare, MaximunTimeToJumpScare + 1);
 
                 ScaryMcScaryFaceSpriteColour.a = 0;
                 ScaryMcScaryFaceSprite.color = ScaryMcScaryFaceSpriteColour;

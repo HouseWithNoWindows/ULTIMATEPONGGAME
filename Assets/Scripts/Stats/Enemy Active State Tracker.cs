@@ -19,7 +19,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
     public void ActivateEnemies()
     {   
         ScaryMcScaryFace.SetActive(EnemyActiveStateList["Scary McScaryFace"]);
-        //IPM.SetActive(EnemyActiveStateList["IPM"]);
+        IPM.SetActive(EnemyActiveStateList["IPM"]);
         //WindGods.SetActive(EnemyActiveStateList["Wind Gods"]);
         //TheMortalSnail.SetActive(EnemyActiveStateList["The Mortal Snail"]);
         RetroCrow.SetActive(EnemyActiveStateList["RetroCrow"]);

@@ -64,16 +64,16 @@ public class PongBallBehaviour : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D collider)
     {
         PongBallHitAudio.Play(0);
 
-        if (collision.gameObject.tag == "Wall")
+        if (collider.gameObject.tag == "Wall")
         {
             PongBallVelocity.y *= -1;
             PongBallBody.linearVelocity = PongBallVelocity;
         }
-        else if (collision.gameObject.tag == "Paddle")
+        else if (collider.gameObject.tag == "Paddle")
         {
             PongBallVelocity.x *= -1;
 
