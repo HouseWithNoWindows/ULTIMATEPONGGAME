@@ -1726,7 +1726,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreKeeperScript
   PlayerScoreToWin: 3
-  EnemyScoreToWin: 1
+  EnemyScoreToWin: 3
   HighScoreNumberText: {fileID: 2128351659}
 --- !u!1 &386693883
 GameObject:
