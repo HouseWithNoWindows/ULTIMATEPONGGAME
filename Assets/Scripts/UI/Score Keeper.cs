@@ -4,7 +4,7 @@ using TMPro;
 
 public class ScoreKeeper : MonoBehaviour
 {
-    private int PlayerScore = 0;
+    [NonSerialized] public int PlayerScore = 0;
     private int EnemyScore = 0;
     public int PlayerScoreToWin;
     public int EnemyScoreToWin;

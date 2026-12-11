@@ -25,7 +25,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
         RetroCrow.SetActive(EnemyActiveStateList["RetroCrow"]);
         Sniper.SetActive(EnemyActiveStateList["Sniper"]);
         //Cockroaches.SetActive(EnemyActiveStateList["Cockroaches"]);
-        //LegallyDistinctPuppet.SetActive(EnemyActiveStateList["Legally Distinct Puppet"]);
+        LegallyDistinctPuppet.SetActive(EnemyActiveStateList["Legally Distinct Puppet"]);
 
         PongBall.IsPongHatesYouActive = EnemyActiveStateList["Pong Hates You"];
         PongBall.IsDrunkDrivingActive = EnemyActiveStateList["Drunk Driving"];

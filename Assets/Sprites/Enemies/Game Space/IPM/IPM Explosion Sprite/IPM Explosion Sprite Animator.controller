@@ -50,7 +50,7 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: IPM Explosion Animator
+  m_Name: IPM Explosion Sprite Animator
   serializedVersion: 6
   m_AnimatorParameters: []
   m_AnimatorLayers:

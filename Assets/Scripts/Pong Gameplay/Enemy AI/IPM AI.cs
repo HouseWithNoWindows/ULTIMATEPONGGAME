@@ -80,7 +80,7 @@ public class IPMAI : MonoBehaviour
             }
             else if (LaunchWarningNumberOfFlashes >= LaunchWarningMaximunNumberOfFlashes)
             {
-                IPMLaunchingAudio.Play();
+                IPMLaunchingAudio.Play(0);
 
                 IsWarning = false;
                 HasLaunched = true;
@@ -120,7 +120,7 @@ public class IPMAI : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collider)
     {
         IPMLaunchingAudio.Stop();
-        IPMExplosionAudio.Play();
+        IPMExplosionAudio.Play(0);
 
         IPMSprite.enabled = false;
         IPMCollider.enabled = false;
