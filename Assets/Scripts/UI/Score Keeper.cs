@@ -118,7 +118,7 @@ public class ScoreKeeper : MonoBehaviour
         }
     }
 
-    private void Lose()
+    public void Lose()
     {
         ButtonSystemScript.GameSpace.SetActive(false);
         ButtonSystemScript.GameOverScreen.SetActive(true);

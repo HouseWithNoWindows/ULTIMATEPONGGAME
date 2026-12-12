@@ -27,6 +27,8 @@ public class PongBallBehaviour : MonoBehaviour
 
     public int DrunkDrivingMinimumTimeToChangeDirection;
     public int DrunkDrivingMaximumTimeToChangeDirection;
+    public int MaximunmXDistanceToActivateDrunkDriving;
+    public int MaximunmYDistanceToActivateDrunkDriving;
     private int DrunkDrivingChangeDirectionTicker = 0;
 
     private int FixedUpdateTicker = 0;
@@ -57,11 +59,17 @@ public class PongBallBehaviour : MonoBehaviour
         {
             DrunkDrivingChangeDirectionTicker -= 1;
 
-            if (DrunkDrivingChangeDirectionTicker <= 0)
+            if (transform.localPosition.x <= MaximunmXDistanceToActivateDrunkDriving || transform.localPosition.x >= -MaximunmXDistanceToActivateDrunkDriving)
             {
-                PongBallVelocity.y *= -1;
-                PongBallBody.linearVelocity = PongBallVelocity;
-                DrunkDrivingChangeDirectionTicker = UnityEngine.Random.Range(DrunkDrivingMinimumTimeToChangeDirection, DrunkDrivingMaximumTimeToChangeDirection);
+                if (transform.localPosition.y <= MaximunmYDistanceToActivateDrunkDriving || transform.localPosition.y >= -MaximunmYDistanceToActivateDrunkDriving)
+                {
+                    if (DrunkDrivingChangeDirectionTicker <= 0)
+                    {
+                        PongBallVelocity.y *= -1;
+                        PongBallBody.linearVelocity = PongBallVelocity;
+                        DrunkDrivingChangeDirectionTicker = UnityEngine.Random.Range(DrunkDrivingMinimumTimeToChangeDirection, DrunkDrivingMaximumTimeToChangeDirection);
+                    }
+                }
             }
         }
     }

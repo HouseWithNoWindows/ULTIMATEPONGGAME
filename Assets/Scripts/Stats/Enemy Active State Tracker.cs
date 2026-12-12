@@ -13,6 +13,9 @@ public class EnemyActiveStateTracker : MonoBehaviour
     public GameObject Sniper;
     public GameObject Cockroaches;
     public GameObject LegallyDistinctPuppet;
+
+    [Space(10)]
+    
     public PongBallBehaviour PongBall;
     public ScoreKeeper Scores;
 
@@ -36,7 +39,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
 
     public void CheckNeedForCursor()
     {
-        if (EnemyActiveStateList["Mortal Snail"] || EnemyActiveStateList["Sniper"] || EnemyActiveStateList["Cockroaches"] || EnemyActiveStateList["Legally Distinct Puppet"])
+        if (EnemyActiveStateList["IPM"] || EnemyActiveStateList["Mortal Snail"] || EnemyActiveStateList["Sniper"] || EnemyActiveStateList["Cockroaches"] || EnemyActiveStateList["Legally Distinct Puppet"])
         {
             CustomCursor.ShowCursor();
         }

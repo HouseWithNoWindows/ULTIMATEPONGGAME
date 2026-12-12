@@ -11,6 +11,7 @@ public class MortalSnailAI : MonoBehaviour
     private Button MortalSnailHitbox;
 
     private ScoreKeeper ScoreKeeperScript;
+    private EnemyActiveStateTracker EnemyActiveStateTrackerScript;
 
     private AudioSource MortalSnailJumpAudio;
     private AudioSource MortalSnailMovingFrame1Audio;
@@ -146,6 +147,11 @@ public class MortalSnailAI : MonoBehaviour
     void OnTriggerEnter2D(Collider2D Collider)
     {
         ScoreKeeperScript.PlayerGoal(-1);
+
+        if (EnemyActiveStateTrackerScript.EnemyActiveStateList["Drunk Driving"])
+        {
+            ScoreKeeperScript.Lose();
+        }
 
         Leave(ExitJumpStrength, MortalSnailLaughAudio);
     }

@@ -9,7 +9,7 @@ public class SniperAI : MonoBehaviour
     private GameObject SniperScope;
     private SpriteRenderer SniperScoreSprite;
     private Color SniperScoreSpriteColour = new Color(1, 1, 1, 0);
-    private Image SniperFlashSprite;
+    private SpriteRenderer SniperFlashSprite;
     private Color SniperFlashSpriteColour = new Color(1, 1, 1, 0);
 
     private ScoreKeeper ScoreKeeperScript;
@@ -34,9 +34,9 @@ public class SniperAI : MonoBehaviour
         SniperScoreSpriteColour = new Color(1, 1, 1, 0);
         SniperScoreSprite.color = SniperScoreSpriteColour;
 
-        SniperFlashSprite = GameObject.Find("Sniper Flash").GetComponent<Image>();
+        SniperFlashSprite = GameObject.Find("Sniper Flash").GetComponent<SpriteRenderer>();
         SniperFlashSpriteColour = new Color(1, 1, 1, 0);
-        SniperScoreSprite.color = SniperFlashSpriteColour;
+        SniperFlashSprite.color = SniperFlashSpriteColour;
 
         ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
 

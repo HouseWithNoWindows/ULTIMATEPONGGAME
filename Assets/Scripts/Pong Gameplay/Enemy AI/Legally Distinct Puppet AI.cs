@@ -7,6 +7,7 @@ public class LegallyDistinctPuppetAI : MonoBehaviour
     private Color LegallyDistinctPuppetSpriteColour = new Color(1, 1, 1, 0);
 
     private ScoreKeeper ScoreKeeperScript;
+    private EnemyActiveStateTracker EnemyActiveStateTrackerScript;
 
     private AudioSource SongCubeWindUpAudio;
     private AudioSource LegallyDistinctPuppetMadAudio;
@@ -63,11 +64,16 @@ public class LegallyDistinctPuppetAI : MonoBehaviour
             LegallyDistinctPuppetMadAudio.Play(0);
 
             IsMad = true;
-
+            
             if (ScoreKeeperScript.PlayerScore > 0)
             {
                 ScoreKeeperScript.PlayerGoal(-1);
                 ScoreKeeperScript.EnemyGoal(1);
+
+                if (EnemyActiveStateTrackerScript.EnemyActiveStateList["Drunk Driving"])
+                {
+                    ScoreKeeperScript.Lose();
+                }
             }
             SongCubeSongDurationTimer = SongCubeSongDuration;
         }
