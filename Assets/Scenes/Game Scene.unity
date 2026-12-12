@@ -8986,7 +8986,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -12479,7 +12479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPaddleAI
   NormalMovingSpeed: 5
-  PongHatesYouMovingSpeed: 7
+  PongHatesYouMovingSpeed: 8
   NormalFixedUpdateTickRate: 10
   PongHatesYouFixedUpdateTickeRate: 3
 --- !u!1 &1572486076
@@ -15691,8 +15691,8 @@ MonoBehaviour:
   QuitButton: {fileID: 1043239688}
   NewHighScoreMusicAudio: {fileID: 1136888566}
   InitialWaitDuration: 200
-  HighScoreWaitDuration: 200
-  ButtonActivationDuration: 200
+  HighScoreWaitDuration: 100
+  ButtonActivationDuration: 100
   CurrentScoreNumberIncreaseSpeed: 100
 --- !u!82 &1906234676
 AudioSource:
