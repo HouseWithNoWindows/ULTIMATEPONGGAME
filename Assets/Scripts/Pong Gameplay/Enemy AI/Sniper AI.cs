@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-public class TheSniperAI : MonoBehaviour
+public class SniperAI : MonoBehaviour
 {
     private Camera PlayerCamera;
 

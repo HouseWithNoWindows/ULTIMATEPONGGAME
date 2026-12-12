@@ -55,6 +55,8 @@ public class TwinWindGodsAI : MonoBehaviour
         {
             WindDirection = 0;
 
+            transform.localScale = new Vector2(transform.localScale.x, 100);
+
             TwinWindGodsSprite.enabled = false;
             WindAudio.Stop();
 

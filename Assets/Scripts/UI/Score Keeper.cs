@@ -4,7 +4,8 @@ using TMPro;
 
 public class ScoreKeeper : MonoBehaviour
 {
-    [NonSerialized] public int PlayerScore = 0;
+    //[NonSerialized] 
+    public int PlayerScore = 0;
     private int EnemyScore = 0;
     public int PlayerScoreToWin;
     public int EnemyScoreToWin;
@@ -48,6 +49,11 @@ public class ScoreKeeper : MonoBehaviour
     public void PlayerGoal(int ScoreChangeValue)
     {
         PlayerScore += ScoreChangeValue;
+
+        if (PlayerScore < 0)
+        {
+            PlayerScore = 0;
+        }
 
         PlayerScoreText.text = PlayerScore.ToString();
 

@@ -122,7 +122,7 @@ public class IPMAI : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collider)
+    void OnTriggerEnter2D(Collider2D Collider)
     {
         IPMLaunchingAudio.Stop();
         IPMExplosionAudio.Play(0);
@@ -130,7 +130,7 @@ public class IPMAI : MonoBehaviour
         IPMSprite.enabled = false;
         IPMCollider.enabled = false;
 
-        IPMExplosion.transform.position = collider.ClosestPoint(transform.position);
+        IPMExplosion.transform.position = Collider.ClosestPoint(transform.position);
         IPMExplosion.SetActive(true);
 
         ScoreKeeperScript.EnemyGoal(1);
