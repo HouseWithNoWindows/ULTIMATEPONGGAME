@@ -4,7 +4,9 @@ using UnityEngine.InputSystem;
 public class PlayerPaddleMovement : MonoBehaviour
 {   
     private Rigidbody2D PlayerPaddleBody;
+
     private ButtonSystem ButtonSystemScript;
+    private TwinWindGodsAI TwinWindGodsAIScript;
 
     private float InputDirection;
     public float MovementSpeed;
@@ -12,7 +14,12 @@ public class PlayerPaddleMovement : MonoBehaviour
     void OnEnable()
     {
         PlayerPaddleBody = gameObject.GetComponent<Rigidbody2D>();
+
         ButtonSystemScript = GameObject.Find("Screens").GetComponent<ButtonSystem>();
+        if (GameObject.Find("Twin Wind Gods") != null)
+        {
+            TwinWindGodsAIScript = GameObject.Find("Twin Wind Gods").GetComponent<TwinWindGodsAI>();
+        }
 
         InputDirection = 0;
 
@@ -21,7 +28,7 @@ public class PlayerPaddleMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        PlayerPaddleBody.linearVelocityY = MovementSpeed * InputDirection;
+        PlayerPaddleBody.linearVelocityY = MovementSpeed * InputDirection + TwinWindGodsAIScript.WindDirection;
     }
 
     void OnMove(InputValue inputvalue)

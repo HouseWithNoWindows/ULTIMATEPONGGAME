@@ -7,7 +7,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
 
     public GameObject ScaryMcScaryFace;
     public GameObject IPM;
-    public GameObject WindGods;
+    public GameObject TwinWindGods;
     public GameObject TheMortalSnail;
     public GameObject RetroCrow;
     public GameObject Sniper;
@@ -20,7 +20,7 @@ public class EnemyActiveStateTracker : MonoBehaviour
     {   
         ScaryMcScaryFace.SetActive(EnemyActiveStateList["Scary McScaryFace"]);
         IPM.SetActive(EnemyActiveStateList["IPM"]);
-        //WindGods.SetActive(EnemyActiveStateList["Wind Gods"]);
+        TwinWindGods.SetActive(EnemyActiveStateList["Twin Wind Gods"]);
         //TheMortalSnail.SetActive(EnemyActiveStateList["The Mortal Snail"]);
         RetroCrow.SetActive(EnemyActiveStateList["RetroCrow"]);
         Sniper.SetActive(EnemyActiveStateList["Sniper"]);

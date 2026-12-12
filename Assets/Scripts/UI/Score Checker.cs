@@ -31,6 +31,7 @@ public class ScoreChecker : MonoBehaviour
     void OnEnable()
     {
         CurrentScoreNumberText = GameObject.Find("Current Score Number Text").GetComponent<TextMeshProUGUI>();
+        CurrentScoreNumberText.text = "Score: 0";
         CurrentScoreNumberText.enabled = false;
 
         NewHighScoreNumberText = GameObject.Find("New High Score Number Text").GetComponent<TextMeshProUGUI>();
@@ -41,7 +42,7 @@ public class ScoreChecker : MonoBehaviour
         RestartButton.SetActive(false);
         QuitButton.SetActive(false);
 
-        ScoreIncreaseAudio = gameObject.GetComponent<AudioSource>();
+        ScoreIncreaseAudio = GameObject.Find("Current Score Number Text").GetComponent<AudioSource>();
 
         GeneralTicker = 0;
         CurrentScoreNumber = 0;
@@ -65,7 +66,8 @@ public class ScoreChecker : MonoBehaviour
             IsWaiting = false;
             IsScoring = true;
         }
-        else if (IsScoring)
+        
+        if (IsScoring)
         {
             CurrentScoreNumber += CurrentScoreNumberIncreaseSpeed;
             

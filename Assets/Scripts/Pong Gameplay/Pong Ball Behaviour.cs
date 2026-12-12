@@ -11,7 +11,7 @@ public class PongBallBehaviour : MonoBehaviour
     private AudioSource PlayerGoalAudio;
     private AudioSource EnemyGoalAudio;
 
-    private int [] Direction = new int[]
+    private int [] DirectionIndex = new int[]
     {
         1,
         -1
@@ -119,7 +119,7 @@ public class PongBallBehaviour : MonoBehaviour
     {
         gameObject.transform.position = Vector2.zero;
 
-        PongBallBody.linearVelocityY = StartingSpeed * Direction[UnityEngine.Random.Range(0, 2)];
+        PongBallBody.linearVelocityY = StartingSpeed * DirectionIndex[UnityEngine.Random.Range(0, 2)];
         if (IsPongHatesYouActive)
         {
             PongBallBody.linearVelocityX = -1 * StartingSpeed;
@@ -127,7 +127,7 @@ public class PongBallBehaviour : MonoBehaviour
         }
         else if (!IsPongHatesYouActive)
         {
-            PongBallBody.linearVelocityX = StartingSpeed * Direction[UnityEngine.Random.Range(0, 2)];
+            PongBallBody.linearVelocityX = StartingSpeed * DirectionIndex[UnityEngine.Random.Range(0, 2)];
         }
 
         PongBallVelocity = PongBallBody.linearVelocity;
