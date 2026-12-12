@@ -9,6 +9,8 @@ public class ScoreKeeper : MonoBehaviour
     public int PlayerScoreToWin;
     public int EnemyScoreToWin;
 
+    [Space(10)]
+    
     [NonSerialized] public bool IsDoubleOrNothingActive = false;
     [NonSerialized] public bool IsOneHitWonderActive = false;
 

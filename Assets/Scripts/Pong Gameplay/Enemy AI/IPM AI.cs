@@ -21,6 +21,8 @@ public class IPMAI : MonoBehaviour
     private SpriteRenderer IPMSprite;
     private Collider2D IPMCollider;
 
+    [Space(10)]
+    
     public GameObject IPMExplosion;
     public GameObject IPMLaunchWarning;
     private Vector2 IPMPosition;
@@ -44,7 +46,6 @@ public class IPMAI : MonoBehaviour
         IPMExplosion.SetActive(false);
         IPMLaunchWarning.SetActive(false);
 
-        //IPMExplosion.transform.position = new Vector2(700, 200);
         IPMPosition = new Vector2(700, 200);
         transform.localPosition = IPMPosition;
 

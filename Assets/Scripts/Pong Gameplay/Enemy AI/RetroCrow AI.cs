@@ -7,6 +7,8 @@ public class RetroCrowAI : MonoBehaviour
     public Sprite RetroCrowGoodSprite;
     public Sprite RetroCrowBadSprite;
 
+    [Space(10)]
+    
     public int RetroCrowExpressionChangeDuration;
     private int RetroCrowExpressionChangeDurationTicker = 0;
     private bool HasChangedExpression;

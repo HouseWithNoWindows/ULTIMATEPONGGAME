@@ -21,10 +21,10 @@ public class EnemyActiveStateTracker : MonoBehaviour
         ScaryMcScaryFace.SetActive(EnemyActiveStateList["Scary McScaryFace"]);
         IPM.SetActive(EnemyActiveStateList["IPM"]);
         TwinWindGods.SetActive(EnemyActiveStateList["Twin Wind Gods"]);
-        //TheMortalSnail.SetActive(EnemyActiveStateList["The Mortal Snail"]);
+        TheMortalSnail.SetActive(EnemyActiveStateList["The Mortal Snail"]);
         RetroCrow.SetActive(EnemyActiveStateList["RetroCrow"]);
         Sniper.SetActive(EnemyActiveStateList["Sniper"]);
-        //Cockroaches.SetActive(EnemyActiveStateList["Cockroaches"]);
+        Cockroaches.SetActive(EnemyActiveStateList["Cockroaches"]);
         LegallyDistinctPuppet.SetActive(EnemyActiveStateList["Legally Distinct Puppet"]);
 
         PongBall.IsPongHatesYouActive = EnemyActiveStateList["Pong Hates You"];

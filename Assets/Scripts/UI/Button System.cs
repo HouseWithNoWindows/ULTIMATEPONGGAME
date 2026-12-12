@@ -11,13 +11,21 @@ public class ButtonSystem : MonoBehaviour
     public GameObject WinScreen;
     public GameObject GameOverScreen;
 
+    [Space(10)]
+
     public EnemyActiveStateTracker EnemyActiveStateTrackerScript;
+
+    [Space(10)]
 
     public TextMeshProUGUI ScoreNumberText;
     [NonSerialized] public int ScoreNumber = 0;
 
+    [Space(10)]
+
     public TextMeshProUGUI EnemyDescriptionText;
 
+    [Space(10)]
+    
     public AudioSource ButtonEnterAudio;
     public AudioSource ButtonExitAudio;
     public AudioSource ButtonClickAudio;

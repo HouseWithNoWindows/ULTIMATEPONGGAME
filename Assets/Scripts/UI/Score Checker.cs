@@ -9,17 +9,25 @@ public class ScoreChecker : MonoBehaviour
     private ButtonSystem ButtonSystemScript;
     public ScoreKeeper ScoreKeeperScript;
 
+    [Space(10)]
+
     public GameObject RestartButton;
     public GameObject QuitButton;
 
+    [Space(10)]
+
     private AudioSource ScoreIncreaseAudio;
     public AudioSource NewHighScoreMusicAudio;
+
+    [Space(10)]
 
     public int InitialWaitDuration;
     public int HighScoreWaitDuration;
     public int ButtonActivationDuration;
     private int GeneralTicker = 0;
 
+    [Space(10)]
+    
     private int CurrentScoreNumber = 0;
     public int CurrentScoreNumberIncreaseSpeed;
 

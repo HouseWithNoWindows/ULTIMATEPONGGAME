@@ -20,6 +20,8 @@ public class LegallyDistinctPuppetAI : MonoBehaviour
     private bool IsWindingUp = false;
     private bool IsMad = false;
 
+    [Space(10)]
+    
     public Sprite[] SongCubeTimerSprites;
 
     void OnEnable()

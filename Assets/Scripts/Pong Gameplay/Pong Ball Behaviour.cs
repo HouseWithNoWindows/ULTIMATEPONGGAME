@@ -22,6 +22,8 @@ public class PongBallBehaviour : MonoBehaviour
 
     [NonSerialized] public bool IsPongHatesYouActive = false;
     [NonSerialized] public bool IsDrunkDrivingActive = false;
+    
+    [Space(10)]
 
     public int DrunkDrivingMinimumTimeToChangeDirection;
     public int DrunkDrivingMaximumTimeToChangeDirection;

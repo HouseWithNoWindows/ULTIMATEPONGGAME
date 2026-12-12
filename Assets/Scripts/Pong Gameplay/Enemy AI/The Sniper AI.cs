@@ -31,9 +31,11 @@ public class TheSniperAI : MonoBehaviour
 
         SniperScope = GameObject.Find("Sniper Scope");
         SniperScoreSprite = SniperScope.GetComponent<SpriteRenderer>();
+        SniperScoreSpriteColour = new Color(1, 1, 1, 0);
         SniperScoreSprite.color = SniperScoreSpriteColour;
 
         SniperFlashSprite = GameObject.Find("Sniper Flash").GetComponent<Image>();
+        SniperFlashSpriteColour = new Color(1, 1, 1, 0);
         SniperScoreSprite.color = SniperFlashSpriteColour;
 
         ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
