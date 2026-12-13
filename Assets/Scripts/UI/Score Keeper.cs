@@ -26,6 +26,11 @@ public class ScoreKeeper : MonoBehaviour
     private ButtonSystem ButtonSystemScript;
     private RetroCrowAI RetroCrowAIScript;
 
+    void Start()
+    {
+        HighScoreNumberText.text = PlayerPrefs.GetInt("High Score").ToString();
+    }
+    
     void OnEnable()
     {
         PlayerScoreText = GameObject.Find("Player Score").GetComponent<TextMeshProUGUI>();
@@ -113,6 +118,7 @@ public class ScoreKeeper : MonoBehaviour
         if (ButtonSystemScript.ScoreNumber > StoredScoreNumber)
         {
             StoredScoreNumber = ButtonSystemScript.ScoreNumber;
+            PlayerPrefs.SetInt("High Score", StoredScoreNumber);
             HighScoreNumberText.text = StoredScoreNumber.ToString();
             IsANewHighScore = true;
         }
