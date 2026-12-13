@@ -8,6 +8,7 @@ public class LegallyDistinctPuppetAI : MonoBehaviour
 
     private ScoreKeeper ScoreKeeperScript;
     public EnemyActiveStateTracker EnemyActiveStateTrackerScript;
+    private RetroCrowAI RetroCrowAIScript;
 
     private AudioSource SongCubeWindUpAudio;
     private AudioSource LegallyDistinctPuppetMadAudio;
@@ -34,6 +35,10 @@ public class LegallyDistinctPuppetAI : MonoBehaviour
         LegallyDistinctPuppetSprite.color = LegallyDistinctPuppetSpriteColour;
 
         ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
+        if (GameObject.Find("RetroCrow") != null)
+        {
+            RetroCrowAIScript = GameObject.Find("RetroCrow").GetComponent<RetroCrowAI>();
+        }
 
         SongCubeWindUpAudio = GameObject.Find("Song Cube").GetComponent<AudioSource>();
         LegallyDistinctPuppetMadAudio = GameObject.Find("Legally Distinct Puppet Mad Audio").GetComponent<AudioSource>();
@@ -75,6 +80,8 @@ public class LegallyDistinctPuppetAI : MonoBehaviour
             {
                 ScoreKeeperScript.Lose();
             }
+
+            RetroCrowAIScript.BadExpressionChange();
 
             SongCubeSongDurationTimer = SongCubeSongDuration;
         }

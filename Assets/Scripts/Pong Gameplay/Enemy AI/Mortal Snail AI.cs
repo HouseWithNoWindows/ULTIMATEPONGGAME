@@ -12,6 +12,7 @@ public class MortalSnailAI : MonoBehaviour
 
     private ScoreKeeper ScoreKeeperScript;
     public EnemyActiveStateTracker EnemyActiveStateTrackerScript;
+    private RetroCrowAI RetroCrowAIScript;
 
     private AudioSource MortalSnailJumpAudio;
     private AudioSource MortalSnailMovingFrame1Audio;
@@ -55,6 +56,10 @@ public class MortalSnailAI : MonoBehaviour
         MortalSnailHitbox.enabled = false;
 
         ScoreKeeperScript = GameObject.Find("Scores").GetComponent<ScoreKeeper>();
+        if (GameObject.Find("RetroCrow") != null)
+        {
+            RetroCrowAIScript = GameObject.Find("RetroCrow").GetComponent<RetroCrowAI>();
+        }
 
         MortalSnailJumpAudio = GameObject.Find("Mortal Snail Jump Audio").GetComponent<AudioSource>();
         MortalSnailMovingFrame1Audio = GameObject.Find("Mortal Snail Moving Frame 1 Audio").GetComponent<AudioSource>();
@@ -150,6 +155,8 @@ public class MortalSnailAI : MonoBehaviour
     {
         ScoreKeeperScript.PlayerGoal(-1);
 
+        RetroCrowAIScript.BadExpressionChange();
+
         if (EnemyActiveStateTrackerScript.EnemyActiveStateList["One-Hit Wonder"])
         {
             ScoreKeeperScript.Lose();
@@ -161,6 +168,8 @@ public class MortalSnailAI : MonoBehaviour
     public void TakeDamage()
     {
         transform.localScale = new Vector2(50, -50);
+
+        RetroCrowAIScript.GoodExpressionChange();
 
         Leave(DamageJumpStrength, MortalSnailDamageAudio);
     }
