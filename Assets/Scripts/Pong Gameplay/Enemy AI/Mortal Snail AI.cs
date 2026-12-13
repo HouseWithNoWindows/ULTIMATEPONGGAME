@@ -11,13 +11,15 @@ public class MortalSnailAI : MonoBehaviour
     private Button MortalSnailHitbox;
 
     private ScoreKeeper ScoreKeeperScript;
-    private EnemyActiveStateTracker EnemyActiveStateTrackerScript;
+    public EnemyActiveStateTracker EnemyActiveStateTrackerScript;
 
     private AudioSource MortalSnailJumpAudio;
     private AudioSource MortalSnailMovingFrame1Audio;
     private AudioSource MortalSnailMovingFrame2Audio;
     private AudioSource MortalSnailDamageAudio;
     private AudioSource MortalSnailLaughAudio;
+
+    [Space(10)]
 
     public float EnterJumpStrength;
     public float DamageJumpStrength;
@@ -148,7 +150,7 @@ public class MortalSnailAI : MonoBehaviour
     {
         ScoreKeeperScript.PlayerGoal(-1);
 
-        if (EnemyActiveStateTrackerScript.EnemyActiveStateList["Drunk Driving"])
+        if (EnemyActiveStateTrackerScript.EnemyActiveStateList["One-Hit Wonder"])
         {
             ScoreKeeperScript.Lose();
         }
