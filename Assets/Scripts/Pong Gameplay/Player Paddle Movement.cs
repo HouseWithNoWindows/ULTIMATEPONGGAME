@@ -7,10 +7,12 @@ public class PlayerPaddleMovement : MonoBehaviour
 
     private ButtonSystem ButtonSystemScript;
     private TwinWindGodsAI TwinWindGodsAIScript;
-    private CockroachKeeper CockroachKeeperScript;
+    public CockroachKeeper CockroachKeeperScript;
 
-    private float InputDirection;
+    [Space(10)]
+
     public float MovementSpeed;
+    private float InputDirection;
 
     void OnEnable()
     {
@@ -21,10 +23,9 @@ public class PlayerPaddleMovement : MonoBehaviour
         {
             TwinWindGodsAIScript = GameObject.Find("Twin Wind Gods").GetComponent<TwinWindGodsAI>();
         }
-        if (GameObject.Find("Cockroaches") != null)
-        {
-            CockroachKeeperScript = GameObject.Find("Cockroaches").GetComponent<CockroachKeeper>();
-        }
+
+        CockroachKeeperScript.MovementSpeedReduction = 0;
+
 
         InputDirection = 0;
 
